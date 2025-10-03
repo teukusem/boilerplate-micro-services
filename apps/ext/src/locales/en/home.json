@@ -1,0 +1,9 @@
+{
+  "title": "Welcome to External Portal",
+  "subtitle": "Browse products and manage your orders",
+  "features": {
+    "products": "Browse Products",
+    "orders": "View Orders",
+    "profile": "Manage Profile"
+  }
+}

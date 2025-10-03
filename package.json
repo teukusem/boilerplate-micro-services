@@ -1,0 +1,41 @@
+{
+  "name": "next15-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production-ready Next.js 15 monorepo with Turborepo",
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:auth": "turbo run dev --filter=@repo/auth",
+    "dev:int": "turbo run dev --filter=@repo/int",
+    "dev:ext": "turbo run dev --filter=@repo/ext",
+    "build": "turbo run build",
+    "build:auth": "turbo run build --filter=@repo/auth",
+    "build:int": "turbo run build --filter=@repo/int",
+    "build:ext": "turbo run build --filter=@repo/ext",
+    "lint": "turbo run lint",
+    "type-check": "turbo run type-check",
+    "format": "prettier --write \"**/*.{ts,tsx,md,json}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,md,json}\"",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@turbo/gen": "^2.0.0",
+    "@types/node": "^22.0.0",
+    "husky": "^9.0.11",
+    "lint-staged": "^15.2.0",
+    "prettier": "^3.3.0",
+    "turbo": "^2.0.0",
+    "typescript": "^5.5.0"
+  },
+  "packageManager": "npm@10.0.0",
+  "engines": {
+    "node": ">=18.17.0",
+    "npm": ">=10.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "packages/shared-config/*"
+  ]
+}
