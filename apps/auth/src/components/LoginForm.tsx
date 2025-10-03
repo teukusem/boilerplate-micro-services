@@ -1,6 +1,7 @@
 'use client'
 
-import { useFormState, useFormStatus } from 'react-dom'
+import { useActionState } from 'react'
+import { useFormStatus } from 'react-dom'
 import { useTranslations } from 'next-intl'
 import { Card, CardHeader, CardTitle, CardContent } from '@repo/shared-ui'
 import { loginAction } from '@/app/actions/auth'
@@ -52,11 +53,11 @@ function SubmitButton() {
 
 /**
  * Login form using Next.js 15 Server Actions
- * Uses useFormState for progressive enhancement
+ * Uses React 19's useActionState for progressive enhancement
  */
 export function LoginForm() {
   const t = useTranslations()
-  const [state, formAction] = useFormState(loginAction, null)
+  const [state, formAction] = useActionState(loginAction, null)
 
   return (
     <Card className="w-full max-w-md">
